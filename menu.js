@@ -1,8 +1,9 @@
 import input from 'analiza-sync';
 import { searchStock, filterStocksByPrice } from './services/searchStock.js';
 import { operateOnStock } from './services/operateOnStock.js';
+import { analyzeMarketTrends } from './analyze/analyzeMarketTrends.js';
 
-const menu = `===menu===\n       1. Search for a stock by name or id\n       2. Show all stocks above or below a given price\n       3. Buy or sell a stock\n       4. Exit`
+const menu = `===menu===\n       1. Search for a stock by name or id\n       2. Show all stocks above or below a given price\n       3. Buy or sell a stock\n       4. report \n       5. Exit`
 
 let flag = true
 while (flag) {
@@ -39,6 +40,10 @@ while (flag) {
             operateOnStock(operation, identifier)
             break;
         case '4':
+            console.log(analyzeMarketTrends());
+            
+            break;
+        case '5':
             flag = false
             break;
     
